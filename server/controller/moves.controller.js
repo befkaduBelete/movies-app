@@ -1,11 +1,8 @@
 export const findMove  = (request, response) => {
-  
   const  params = request.params
   console.log(params)
   const movieId = parseInt(request.params.id);
-
   const movie = moviesSample.find((movie) => movie.id === movieId);
-
   if (!movie) {
     return response.status(404).json({
       message: "Movie not found",
