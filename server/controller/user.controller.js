@@ -1,18 +1,24 @@
 import { User } from "../model/schema/user.mjs";
 export const userList = async (request, response) => {
-  try {
-    const userList = await User.find();
-    const count = await User.countDocuments();
-    response.status(200).send({
-      count: count,
-      data: userList,
-    });
-  } catch (error) {
-    response.status(500).send({
-      message: "Failed to feach users",
-      error: error.message,
-    });
+  // console.log(request.headers.cookie);
+  if (request.cookies.saron && request.cookies.saron == "") {
+    try {
+      const userList = await User.find();
+      const count = await User.countDocuments();
+      response.status(200).send({
+        count: count,
+        data: userList,
+      });
+    } catch (error) {
+      response.status(500).send({
+        message: "Failed to feach users",
+        error: error.message,
+      });
+    }
   }
+  response
+    .status(403)
+    .send({ message: "Sorry you have no  permission on this " });
 };
 export const addUser = async (request, response) => {
   const { body } = request;
@@ -68,8 +74,8 @@ export const userDelete = async (request, response) => {
 export const userUpdate = async (request, response) => {
   try {
     const user = await User.findByIdAndUpdate(request.params.id, request.body, {
-    //   new: true,
-    //   runValidators: true,
+      //   new: true,
+      //   runValidators: true,
     });
     if (!user) {
       return response.status(404).json({
